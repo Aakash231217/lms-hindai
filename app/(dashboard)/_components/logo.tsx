@@ -12,10 +12,10 @@ export const Logo = () => {
       </div>
       <div className="flex flex-col leading-none">
         <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
-          SkillForge
+          Hindai
         </span>
         <span className="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400">
-          Learn · Build · Grow
+          Learn in your language
         </span>
       </div>
     </Link>

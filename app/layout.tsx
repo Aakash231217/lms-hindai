@@ -10,8 +10,8 @@ import { ConfettiProvider } from '@/components/providers/confetti-provider'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'KenDev NextJS LMS',
-  description: 'Coded by Ken along with Antonio'
+  title: 'Hindai — Learn in your language',
+  description: 'Modern learning platform built for India. Bite-sized courses, expert instructors, learn at your own pace.'
 }
 
 export default function RootLayout({

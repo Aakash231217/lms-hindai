@@ -26,31 +26,34 @@ export const CourseCard = ({
   category
 }: CourseCardProps) => {
   return (
-    (<Link href={`/courses/${id}`} legacyBehavior>
-      <div className="group hover:shadow-sm transition overflow-hidden border rounded-lg p-3 h-full">
-        <div className="relative w-full aspect-video rounded-md overflow-hidden">
-          <Image
-            fill
-            className="object-cover"
-            alt={title}
-            src={imageUrl}
-          />
-        </div>
-        <div className="flex flex-col pt-2">
-          <div className="text-lg md:text-base font-medium group-hover:text-sky-700 transition  dark:group-hover:text-sky-500  line-clamp-2">
-            {title}
-          </div>
-          <p className="text-xs text-muted-foreground">
+    <Link
+      href={`/courses/${id}`}
+      className="group flex flex-col h-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-indigo-500/50 hover:shadow-lg hover:-translate-y-0.5 transition"
+    >
+      <div className="relative w-full aspect-video overflow-hidden">
+        <Image
+          fill
+          className="object-cover group-hover:scale-105 transition duration-500"
+          alt={title}
+          src={imageUrl}
+        />
+        {category && (
+          <span className="absolute top-2 left-2 rounded-full bg-white/90 dark:bg-slate-900/80 backdrop-blur px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">
             {category}
-          </p>
-          <div className="my-3 flex items-center gap-x-2 text-sm md:text-xs">
-            <div className="flex items-center gap-x-1 text-slate-500">
-              <IconBadge size="sm" icon={BookOpen} />
-              <span>
-                {chaptersLength} {chaptersLength === 1 ? "Chapter" : "Chapters"}
-              </span>
-            </div>
-          </div>
+          </span>
+        )}
+      </div>
+      <div className="flex flex-col p-4 gap-y-2 flex-1">
+        <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition line-clamp-2 min-h-[3rem]">
+          {title}
+        </h3>
+        <div className="flex items-center gap-x-1.5 text-xs text-slate-500 dark:text-slate-400">
+          <IconBadge size="sm" icon={BookOpen} />
+          <span>
+            {chaptersLength} {chaptersLength === 1 ? "Chapter" : "Chapters"}
+          </span>
+        </div>
+        <div className="mt-auto pt-2">
           {progress !== null ? (
             <CourseProgress
               variant={progress === 100 ? "success" : "default"}
@@ -58,12 +61,12 @@ export const CourseCard = ({
               value={progress}
             />
           ) : (
-            <p className="text-md md:text-sm font-medium text-slate-700">
-              {formatPrice(price)}
+            <p className="text-sm font-bold text-indigo-600 dark:text-indigo-400">
+              {price === 0 ? "Free" : formatPrice(price)}
             </p>
           )}
         </div>
       </div>
-    </Link>)
+    </Link>
   );
 }
